@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+*.kicad_prl
+fp-info-cache
+*-backups/
+out/
+03-hot-plug-simulation/results/*.json
+03-hot-plug-simulation/results/*.cir

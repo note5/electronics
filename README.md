@@ -1,0 +1,20 @@
+# Electronics
+
+Designs, simulations and code behind my short videos and blog posts. One folder per topic.
+
+| Folder | What is in it | Blog post | Video |
+|---|---|---|---|
+| [01-buck-converter-basics](01-buck-converter-basics) | How 12 V becomes 5 V without burning the rest | [Read](https://ccb-technologies.co.ke/blog/how-a-buck-converter-works) | [Watch](https://youtube.com/shorts/vkJLxh5Ul0A) |
+| [02-buck-board-24v-to-5v](02-buck-board-24v-to-5v) | KiCad project for a 5 V 3 A converter board | [Read](https://ccb-technologies.co.ke/blog/designing-a-24v-to-5v-converter-board) | [Watch](https://youtube.com/shorts/Ouv7NK0un8U) |
+| [03-hot-plug-simulation](03-hot-plug-simulation) | Why plugging in 24 V can put 39 V on the chip | [Read](https://ccb-technologies.co.ke/blog/why-plugging-in-24v-can-kill-a-chip) | [Watch](https://youtube.com/shorts/0YV0-skdxnQ) |
+| [04-solar-mppt](04-solar-mppt) | Solar panel model and maximum power point tracker | [Read](https://ccb-technologies.co.ke/blog/why-a-100w-solar-panel-gives-75w) | [Watch](https://youtube.com/shorts/XZGGTw-SkSQ) |
+
+Each post and video goes live between December 30, 2026 and January 3, 2027. Links open once they are out.
+
+The board is designed and simulated. It has not been built or measured yet.
+
+`make-charts.py` redraws the charts from the simulation results. It needs matplotlib.
+
+![The converter board](02-buck-board-24v-to-5v/images/board-angle.png)
+
+More on [the blog](https://ccb-technologies.co.ke/blog), [YouTube](https://www.youtube.com/@ccbEnt-k7e) and [X](https://x.com/ccbent90).
