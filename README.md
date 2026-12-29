@@ -9,7 +9,7 @@ Designs, simulations and code behind my short videos and blog posts. One folder 
 | [03-hot-plug-simulation](03-hot-plug-simulation) | Why plugging in 24 V can put 39 V on the chip | [Read](https://ccb-technologies.co.ke/blog/why-plugging-in-24v-can-kill-a-chip) | [Watch](https://youtube.com/shorts/0YV0-skdxnQ) |
 | [04-solar-mppt](04-solar-mppt) | Solar panel model and maximum power point tracker | [Read](https://ccb-technologies.co.ke/blog/why-a-100w-solar-panel-gives-75w) | [Watch](https://youtube.com/shorts/XZGGTw-SkSQ) |
 
-Each post and video goes live between December 30, 2026 and January 3, 2027. Links open once they are out.
+The blog posts are up. The videos go public one by one between December 30, 2026 and January 3, 2027.
 
 The board is designed and simulated. It has not been built or measured yet.
 
