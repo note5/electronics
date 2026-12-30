@@ -1,4 +1,4 @@
-# Draws the charts in each folder from the simulation results. Run 03-hot-plug-simulation/*.py and 04-solar-mppt/sim-mppt.py first. Needs matplotlib.
+# Draws the charts in each folder from the simulation results. Run 03-hot-plug-simulation/*.py 04-solar-mppt/sim-mppt.py and 05-prepaid-token/sim-token.py first. Needs matplotlib.
 import json,os,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt; from matplotlib.ticker import FuncFormatter
 H=os.path.dirname(os.path.abspath(__file__)); B=H+'/03-hot-plug-simulation/results/'; SOL=H+'/04-solar-mppt/data/mppt.json'
 BLUE,ORG,GRN,INK,SOFT,GRID,AX='#2a78d6','#eb6834','#1baf7a','#191919','#666666','#e7e7e7','#c2c2c2'
@@ -9,7 +9,7 @@ def fig(rows,h,title,sub,ratios=None):
 def lab(a,t): a.set_title(t,loc='left',fontsize=10,color=SOFT,pad=5)
 def ref(a,y,t,x,ha='right'): a.axhline(y,color=SOFT,lw=1.5,ls=(0,(4,2.7)),zorder=1.5); a.text(x,y,t,color=INK,ha=ha,va='bottom',fontsize=10)
 def dot(a,x,y,c): a.plot([x],[y],'o',ms=8,mfc=c,mec='white',mew=2,zorder=5,clip_on=False)
-DIR={'buck-waveforms':'01-buck-converter-basics','hotplug-24v':'03-hot-plug-simulation','load-step':'03-hot-plug-simulation'}
+DIR={'buck-waveforms':'01-buck-converter-basics','hotplug-24v':'03-hot-plug-simulation','load-step':'03-hot-plug-simulation','token-layout':'05-prepaid-token','token-typos':'05-prepaid-token'}
 def save(f,n): f.savefig(f"{H}/{DIR.get(n,'04-solar-mppt')}/images/{n}.png",dpi=200); plt.close(f); print(n)
 J=lambda n:json.load(open(B+n+'.json')); R=lambda n:[(float(l.split()[0])*1e6-5,float(l.split()[1])) for l in open(B+n+'.txt')]
 # 1. switch node and coil current, 12 V in, 3 A out
@@ -37,3 +37,18 @@ for k,c,n in (('full',BLUE,'Full sun, 25 C'),('hot',ORG,'Full sun, 65 C'),('clou
 a.set_ylim(0,118); a.set_yticks([0,25,50,75,100]); a.yaxis.set_major_formatter(FuncFormatter(lambda v,_:f'{v:.0f} W')); a.set_xlim(0,23.5); a.set_xlabel('Panel voltage (V)'); a.legend(frameon=False,loc='upper left',fontsize=10); save(f,'panel-sun-cloud-heat')
 # 6. tracker over time
 T=[x for x in M['track'] if x[0]<=9]; t=[x[0] for x in T]; f,a=fig(1,3.8,'The tracker follows the panel through a cloud','Panel power with one 0.25 V step every 50 ms, simulated'); a.plot(t,[x[5] for x in T],color=ORG,label='Most the panel can give'); a.plot(t,[x[2] for x in T],color=BLUE,label='What the tracker gets'); a.set_ylim(0,118); a.set_yticks([0,25,50,75,100]); a.yaxis.set_major_formatter(FuncFormatter(lambda v,_:f'{v:.0f} W')); a.set_xlim(0,9); a.set_xlabel('Time (seconds)'); a.legend(frameon=False,loc='lower left',fontsize=10); save(f,'tracker-cloud')
+# 7. prepaid token: bit layout and what a one-digit typo does
+import importlib.util as iu; sp=iu.spec_from_file_location('tok',H+'/05-prepaid-token/sim-token.py'); K=iu.module_from_spec(sp); sp.loader.exec_module(K)
+from matplotlib.patches import FancyBboxPatch
+D=json.load(open(H+'/05-prepaid-token/data/token.json')); f,a=fig(1,3.7,'What the 66 bits hold','A 50.0 kWh token before scrambling. Model with a made-up key'); a.axis('off'); a.set_xlim(0,22); a.set_ylim(-1.9,3.05); C=['#8a8a8a']*6+['#8a63d2']*4+[BLUE]*24+[GRN]*16+[ORG]*16
+for k,b in enumerate(D['bits']): x,y=k%22,2-k//22; a.add_patch(FancyBboxPatch((x+.1,y+.1),.8,.8,boxstyle='round,pad=0,rounding_size=.12',fc=C[k]+'26',ec=C[k],lw=1)); a.text(x+.5,y+.47,b,ha='center',va='center',fontsize=11)
+for i,(n,c) in enumerate((('Class and type (6)','#8a8a8a'),('Random (4)','#8a63d2'),('Minute bought (24)',BLUE),('Units (16)',GRN),('Checksum (16)',ORG))): x,y=(i%3)*7.4+.1,-.65-(i//3)*.75; a.add_patch(FancyBboxPatch((x,y-.2),.4,.4,boxstyle='round,pad=0,rounding_size=.08',fc=c,ec='none')); a.text(x+.65,y,n,va='center',fontsize=10)
+save(f,'token-layout')
+t,p=D['token'],int(D['bits'],2); n=[]
+for i in range(20):
+    for d in '0123456789':
+        if d!=t[i]:
+            r=K.Meter(K.A).enter(t[:i]+d+t[i+1:]); assert r[0]=='REJECTED'
+            if r[1] is not None: n.append(bin(r[1]^p).count('1'))
+from collections import Counter; c=Counter(n); print('typos',len(n),'of 180 fit in 66 bits, mean',sum(n)/len(n),min(n),max(n))
+f,a=fig(1,3.7,'One wrong digit scrambles about half the bits',f'Every one-digit typo of the example token that still fits in 66 bits ({len(n)} of 180)'); a.bar(list(c),list(c.values()),width=.8,color=BLUE); a.set_xlabel('Bits that come out wrong, out of 66'); a.set_ylabel('Number of typos'); a.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True)); save(f,'token-typos')

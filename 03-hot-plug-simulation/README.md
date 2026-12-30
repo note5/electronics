@@ -2,7 +2,7 @@
 
 The cable acts as a small coil. When it meets empty input capacitors the voltage overshoots and rings. One electrolytic capacitor with some internal resistance fixes it.
 
-[Blog post](https://ccb-technologies.co.ke/blog/why-plugging-in-24v-can-kill-a-chip) | [Video](https://youtube.com/shorts/0YV0-skdxnQ)
+[Blog post](https://ccb-technologies.co.ke/blog/why-plugging-in-24v-can-kill-a-chip) | [Video](https://youtube.com/shorts/7LHrF3K2_xU)
 
 ![Voltage at the chip with and without C1](images/hotplug-24v.png)
 

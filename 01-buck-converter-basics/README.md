@@ -2,7 +2,7 @@
 
 A switch turns the input on and off very fast. A coil and a capacitor smooth it out. The fraction of time the switch is on sets the output: Vout = D x Vin.
 
-[Blog post](https://ccb-technologies.co.ke/blog/how-a-buck-converter-works) | [Video](https://youtube.com/shorts/vkJLxh5Ul0A)
+[Blog post](https://ccb-technologies.co.ke/blog/how-a-buck-converter-works) | [Video](https://youtube.com/shorts/ngfiSYRynvU)
 
 ![Current path with the switch on and off](images/buck-switching.gif)
 

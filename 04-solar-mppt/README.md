@@ -2,7 +2,7 @@
 
 A 100 W panel wired straight to a 13 V battery gives about 75 W, because the battery holds it at the wrong voltage. A tracker finds the voltage where it gives the most.
 
-[Blog post](https://ccb-technologies.co.ke/blog/why-a-100w-solar-panel-gives-75w) | [Video](https://youtube.com/shorts/XZGGTw-SkSQ)
+[Blog post](https://ccb-technologies.co.ke/blog/why-a-100w-solar-panel-gives-75w) | [Video](https://youtube.com/shorts/qE3h-Yg25I4)
 
 ![Tracker climbing the power curve](images/tracker-climb.gif)
 

@@ -2,7 +2,7 @@
 
 8 to 24 V in, 5 V out at up to 3 A. TPS54331 with an external diode. 66 x 36 mm, two layers, parts on one side, nothing smaller than 0603.
 
-[Blog post](https://ccb-technologies.co.ke/blog/designing-a-24v-to-5v-converter-board) | [Video](https://youtube.com/shorts/Ouv7NK0un8U)
+[Blog post](https://ccb-technologies.co.ke/blog/designing-a-24v-to-5v-converter-board) | [Video](https://youtube.com/shorts/aWewEZ2bfDc)
 
 ![Board](images/board-spin.gif)
 
