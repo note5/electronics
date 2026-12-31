@@ -12,6 +12,7 @@ Designs, simulations and code behind my short videos and blog posts. One folder 
 | [06-meter-simulator](06-meter-simulator) | A small electricity meter in code that speaks DLMS/COSEM | Coming soon | Coming soon |
 | [07-before-you-build](07-before-you-build) | Coil, capacitors, loop size and heat, checked before ordering parts | Coming soon | Coming soon |
 | [08-ldo-regulators](08-ldo-regulators) | Heat, dropout, sleep current and output voltage of small regulators | Coming soon | Coming soon |
+| [09-cut-open-meter](09-cut-open-meter) | What clicks inside a prepaid meter, cut open in 3D with Blender | Coming soon | Coming soon |
 
 The blog posts for 01 to 05 are up and the rest are on the way. The videos for 01 to 05 go public one by one between December 30, 2026 and January 3, 2027.
 
